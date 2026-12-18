@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>낚시 서버 안내서</title>
-<meta name="claude:search" content="마인크래프트 낚시 서버를 처음 하는 스트리머와 시청자를 위한 한국어 안내서. 줄 당기기를 직접 연습하고 낚시, 어망, 네임드 물고기, 강화, 상자, 배와 지역, 온천, 감옥 사우나, 후원 효과를 게임 그림과 표로 봅니다. 노을빛 바다 풍경의 위키, 튜토리얼, 공략집. 치지직과 숲 방송 후원 연동 방법, 이용약관과 개인정보처리방침도 함께 실려 있습니다.">
+<meta name="claude:search" content="마인크래프트 낚시 서버를 처음 하는 스트리머와 시청자를 위한 한국어 안내서. 줄 당기기를 직접 연습하고 낚시, 어망, 네임드 물고기, 강화, 상자, 배와 지역, 온천, 감옥 사우나, 후원 효과를 게임 그림과 표로 봅니다. 노을빛 바다 풍경의 위키, 튜토리얼, 공략집. 치지직과 숲 방송 후원 연동 방법, 셰이더 설치 방법, 이용약관과 개인정보처리방침도 함께 실려 있습니다.">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff6f8,#20131f);--ink:light-dark(#2b1526,#fbe9f0);--soft:light-dark(#6d4a62,#d3afc3);--pink:light-dark(#f7bdd2,#5a2746);--sea:light-dark(#0d5f79,#0b4558);--line:light-dark(#e7bccd,#5b3650);--go:#37b24d;--card:light-dark(#fff,#2e1c2c)}
@@ -64,6 +64,7 @@ nav a.on{background:var(--sea);color:#fff}
 
 <div class="hero"><div>
 <h1>낚시 서버 안내서</h1>
+<div style="display:inline-block;margin-top:14px;padding:10px 22px;border-radius:14px;background:linear-gradient(#fff3c4,#f0b93c);color:#3a1e08;border:3px solid #7a4a14;box-shadow:0 4px 14px rgba(0,0,0,.35);font-weight:800;font-size:clamp(22px,3.4vw,34px);line-height:1.2">마인크래프트 <span style="color:#c0261c">26.3</span> 버전<div style="font-size:14px;font-weight:600;margin-top:4px">자바 에디션 26.3으로 접속해 주세요</div></div>
 <p style="margin-top:16px">우클릭을 누르면 감고, 떼면 풀어요. 줄을 초록 칸에 두고 물고기를 끝까지 끌어오면 됩니다.</p>
 <p>방송 전에 여기서 손맛을 먼저 익혀 보세요. 게임과 똑같이 우클릭으로 감아요.</p></div>
 <div id="game"><div id="say" aria-live="off">꾹 눌러 감아 보세요</div>
@@ -72,9 +73,10 @@ nav a.on{background:var(--sea);color:#fff}
 <div class="meter"><span>바늘</span><i><u id="hook" style="background:#51cf66"></u></i><span id="hookn"></span></div>
 <button id="reel" type="button"><span class="mouse">여기를 우클릭으로 꾹 눌러 감기</span><span class="touch">꾹 눌러 감기</span></button></div></div>
 
-<nav class="scroll" aria-label="차례"><a href="#start">처음 10분</a><a href="#fish">낚시</a><a href="#net">어망</a><a href="#named">네임드</a><a href="#gear">강화와 상자</a><a href="#sea">배와 지역</a><a href="#rest">온천과 감옥</a><a href="#level">레벨과 칭호</a><a href="#donate">후원</a><a href="#voice">음성 대화</a><a href="#cmd">명령어</a><a href="#legal">약관</a></nav>
+<nav class="scroll" aria-label="차례"><a href="#start">처음 10분</a><a href="#fish">낚시</a><a href="#net">어망</a><a href="#named">네임드</a><a href="#gear">강화와 상자</a><a href="#sea">배와 지역</a><a href="#rest">온천과 감옥</a><a href="#level">레벨과 칭호</a><a href="#donate">후원</a><a href="#shader">셰이더 (필수)</a><a href="#voice">음성 대화 (필수)</a><a href="#cmd">명령어</a><a href="#legal">약관</a></nav>
 
-<section id="start"><h2>처음 10분은 이렇게 하세요</h2>
+<section id="start"><div class="warn" style="margin-bottom:36px"><h3>들어오기 전에 꼭 깔아 주세요</h3><p>이 서버는 <b>셰이더</b>와 <b>음성 대화 모드</b>가 필수예요. 음성 모드가 없으면 접속해도 바로 나가져요.</p><ul><li><a href="#shader" style="color:#fff">셰이더 깔기</a>: Iris를 깔고 Complementary Reimagined를 넣어요.</li><li><a href="#voice" style="color:#fff">음성 대화 모드 깔기</a>: Simple Voice Chat을 mods 폴더에 넣어요.</li></ul></div>
+<h2>처음 10분은 이렇게 하세요</h2>
 <div class="two"><ol class="steps">
 <li><div><b>만남의 항구에 도착해요.</b> 30,000원, 대나무 낚시대, 어망, 낚시 수첩을 받습니다. 항구 앞바다에는 물고기가 없어요.</div></li>
 <li><div><b>수첩을 우클릭해요.</b> 웅크리고 <kbd>F</kbd>를 눌러도 열려요. 거의 모든 기능이 여기 있습니다.</div></li>
@@ -85,8 +87,10 @@ nav a.on{background:var(--sea);color:#fff}
 <figure><img src="m_book.jpg" alt="낚시 수첩 첫 화면" style="width:100%"><figcaption><b>낚시 수첩</b>도감, 상점, 지도, 부품, 상자, 배, 레벨, 칭호가 한 화면에 있어요. 기본 낚시대와 어망, 수첩은 버려지지 않습니다.</figcaption></figure></div></section>
 
 <section id="fish" class="sea"><h2>낚시: 초록 칸을 지키고, 뛰면 손을 떼세요</h2>
+<div class="two" style="margin-bottom:32px"><figure><img src="f_cast.jpg" alt="힘 모아 던지기 게이지. 불꽃이 금빛 최고 칸에 닿아 반짝인다"><figcaption><b>힘 모아 던지기</b>불꽃이 금빛 최고! 칸에 들어오면 판이 반짝여요.</figcaption></figure>
+<div><h3>우클릭을 꾹, 최고 칸에서 떼기</h3><p>낚시대를 들고 우클릭을 <b>꾹 누르고 있으면</b> 팔을 뒤로 당기며 힘 게이지가 차올라요. 끝까지 차면 다시 내려가요.</p><p>손을 <b>떼는 순간</b> 찌가 날아가요. 금빛 <b>최고!</b> 칸에서 떼면 "완벽한 던지기!"가 떠서 희귀하고 큰 물고기가 나올 확률이 가장 높아져요.</p><p>칸을 넘겨서 떼면 멀리는 날아가지만 행운은 조금만 붙어요. 너무 일찍 떼면 가까이 떨어지고 보너스가 거의 없어요.</p></div></div>
 <div class="three">
-<figure><img src="f_wait.jpg" alt="입질을 기다리는 화면"><figcaption><b>던지고 기다리기</b>우클릭으로 던져요. 입질까지 보통 4~12초이고 미끼, 배, 낚시대가 좋으면 짧아져요.</figcaption></figure>
+<figure><img src="f_wait.jpg" alt="입질을 기다리는 화면"><figcaption><b>던지고 기다리기</b>우클릭을 꾹 눌렀다 떼서 던져요. 입질까지 보통 4~12초이고 미끼, 배, 낚시대가 좋으면 짧아져요.</figcaption></figure>
 <figure><img src="f_bite.jpg" alt="입질 화면"><figcaption><b>입질이 오면 우클릭</b>큰 글씨가 뜰 때 바로 챔질하세요. 늦으면 그냥 가 버려요.</figcaption></figure>
 <figure><img src="f_good.jpg" alt="줄 장력이 초록 칸에 있는 화면"><figcaption><b>꾹 눌러 감기</b>누르면 바늘이 오른쪽, 떼면 왼쪽으로 가요. 짧게 눌렀다 떼며 초록 칸을 지키세요.</figcaption></figure>
 <figure><img src="f_shake.jpg" alt="바늘털이 경고 화면"><figcaption><b>바늘털이! 손을 떼세요</b>물고기가 뛰는 동안 감으면 바늘이 크게 닳아요. 바늘이 다 닳으면 놓칩니다.</figcaption></figure>
@@ -138,11 +142,22 @@ nav a.on{background:var(--sea);color:#fff}
 <li><div>게임에서 <code>/낚시 연동</code>을 치고 <b>[치지직 계정 연결하기]</b> 또는 <b>[숲 계정 연결하기]</b>를 눌러요.</div></li>
 <li><div>열린 공식 로그인 화면에서 본인 계정으로 동의해요. 비밀번호는 서버로 오지 않아요.</div></li>
 <li><div><b>치지직은 여기서 끝.</b> 숲은 완료 화면의 주소를 OBS에 <b>브라우저 소스</b>로 하나 추가하세요. 방송 화면에는 아무것도 안 보여요.</div></li></ol>
-<p class="small" style="margin-top:12px">별풍선 1개는 100원으로 쳐요. 애드벌룬은 효과가 없어요. 끊을 때는 <code>/낚시 연동 해제 치지직</code> 또는 <code>/낚시 연동 해제 숲</code>을 치세요. <b>연결 주소가 보이는 화면은 방송에 내보내지 마세요.</b></p></div>
-<div><h3>방송 전에 시험하기</h3><p>관리자는 채팅에 이렇게 쳐 보면 돼요.</p><p><code>/낚시 후원 닉네임 1000 후원자이름</code></p><p>낚시대 파괴나 인벤 초기화는 그 전의 가방을 적어 둬요. 잘못 눌렀으면 되돌릴 수 있어요.</p><p><code>/낚시 후원 복구 닉네임</code></p></div></div></section>
+</div>
+<div><h3>알아 두세요</h3><ul style="margin:0;padding-left:20px"><li>치지직은 치즈 금액 그대로, 숲은 별풍선 1개를 100원으로 쳐요. 애드벌룬은 효과가 없어요.</li><li>게임에 없거나 물고기와 싸우는 중이면 효과가 잠깐 기다렸다가 나요.</li><li><b>연결 주소가 보이는 화면은 방송에 내보내지 마세요.</b></li><li>끊을 때는 <code>/낚시 연동</code> 창의 [연결 끊기]를 누르세요.</li></ul></div></div></section>
 
-<section id="voice" class="pink"><h2>게임 안에서 목소리로 대화하기</h2>
-<p>가까이 있는 사람끼리 목소리가 들려요. 다가갈수록 크게 들리고, 48칸 넘게 멀어지면 안 들립니다. 말하고 들으려는 사람은 모드를 한 번 깔아야 해요. 안 깔아도 접속과 낚시는 할 수 있어요.</p>
+<section id="shader" class="sea"><h2>셰이더 깔기 (필수)</h2>
+<p>이 안내서의 사진은 모두 셰이더 <b>Complementary Reimagined</b>를 켜고 찍었어요. 이 서버는 셰이더를 켜고 하는 것을 기준으로 만들었으니 꼭 깔아 주세요.</p>
+<div class="two"><div><h3>네 단계면 끝나요</h3><ol class="steps">
+<li><div><b>Iris를 깔아요.</b> 마인크래프트를 끄고 <a href="https://irisshaders.dev/download" target="_blank" rel="noopener" style="color:inherit">irisshaders.dev</a>에서 설치 프로그램을 받아 버전 <b>26.3</b>을 고르고 Install을 눌러요.</div></li>
+<li><div><b>셰이더를 받아요.</b> <a href="https://modrinth.com/shader/complementary-reimagined/versions?g=26.3" target="_blank" rel="noopener" style="color:inherit">Modrinth의 Complementary Reimagined</a>에서 맨 위 파일을 받아요. <b>zip 압축은 풀지 마세요.</b></div></li>
+<li><div><b>게임에 넣어요.</b> 런처에서 Iris 항목으로 켜고 설정 → 비디오 설정 → 셰이더 팩 설정 → 셰이더 팩 폴더 열기를 눌러 zip을 넣어요.</div></li>
+<li><div><b>골라서 적용해요.</b> 목록에서 ComplementaryReimagined를 고르고 적용을 눌러요. 서버에 들어올 때 리소스팩은 꼭 <b>예</b>를 눌러 주세요.</div></li></ol></div>
+<div><h3>컴퓨터가 느리다면</h3><p>셰이더 옵션의 프로필(Profile)을 한 단계씩 낮추고, 렌더 거리를 8~10으로 줄여 보세요. 그래도 느리면 더 가벼운 <a href="https://modrinth.com/shader/makeup-ultra-fast-shaders/versions?g=26.3" target="_blank" rel="noopener" style="color:inherit">MakeUp - Ultra Fast</a>를 같은 방법으로 쓰면 돼요.</p>
+<h3 style="margin-top:24px">게임 안 단축키</h3><table><tbody><tr><td><kbd>K</kbd></td><td>셰이더 켜고 끄기</td></tr><tr><td><kbd>I</kbd></td><td>셰이더 고르는 창</td></tr><tr><td><kbd>R</kbd></td><td>셰이더 새로고침</td></tr></tbody></table>
+<h3 style="margin-top:24px">잘 안 될 때</h3><p>비디오 설정에 셰이더 메뉴가 없으면 Iris가 아닌 항목으로 켠 거예요. 화면이 검게 나오면 <kbd>K</kbd>로 끄고 그래픽 드라이버를 업데이트하세요. OptiFine과는 같이 못 써요. 휴대폰과 콘솔에서는 안 돼요.</p></div></div></section>
+
+<section id="voice" class="pink"><h2>음성 대화 모드 깔기 (필수)</h2>
+<p>가까이 있는 사람끼리 목소리가 들려요. 다가갈수록 크게 들리고, 48칸 넘게 멀어지면 안 들립니다. 모드를 한 번 깔아야 해요. <b>음성 모드가 없으면 서버에 들어올 수 없어요.</b> 셰이더를 먼저 깔았다면 1번은 건너뛰세요.</p>
 <div class="two"><div><h3>처음 한 번만 설치하기</h3><ol class="steps">
 <li><div><b>Fabric을 깔아요.</b> <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener" style="color:inherit">fabricmc.net</a>에서 설치 프로그램을 받아 버전을 <b>26.3</b>으로 고르고 설치해요. Iris를 설치할 때 Fabric 방식으로 깔았다면 건너뛰세요.</div></li>
 <li><div><b>음성 모드를 받아요.</b> <a href="https://modrinth.com/plugin/simple-voice-chat/versions?g=26.3&amp;l=fabric" target="_blank" rel="noopener" style="color:inherit">Modrinth의 Simple Voice Chat</a>에서 26.3, Fabric용 파일 <code>voicechat-fabric-2.6.28+26.3.jar</code>를 받습니다.</div></li>
@@ -151,7 +166,7 @@ nav a.on{background:var(--sea);color:#fff}
 <div><h3>쓰는 키</h3><table><tbody><tr><td><kbd>V</kbd></td><td>음성 메뉴. 마이크, 소리 크기, 말하기 방식을 바꿔요</td></tr><tr><td><kbd>M</kbd></td><td>내 마이크 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>음성 대화 전체 끄고 켜기</td></tr><tr><td><kbd>H</kbd></td><td>화면의 음성 표시 숨기기</td></tr></tbody></table>
 <p style="margin-top:16px">말하기는 키를 누르는 동안만 켜지는 방식과 말하면 저절로 켜지는 방식 중에서 골라요.</p>
 <h3 style="margin-top:24px">방송할 때</h3><p>근처 사람의 목소리도 게임 소리와 함께 방송에 나가요. 쉬는 동안에는 <kbd>M</kbd>으로 마이크를 꺼 두세요.</p>
-<h3 style="margin-top:24px">연결이 안 될 때</h3><p>화면에 전선이 끊긴 표시가 계속 보이면 서버 주인에게 UDP 24454 포트가 열려 있는지 물어보세요.</p></div></div></section>
+<h3 style="margin-top:24px">연결이 안 될 때</h3><p>화면에 전선이 끊긴 표시가 계속 보이면 게임을 껐다 켜 보고, 그래도 안 되면 운영진에게 알려 주세요.</p></div></div></section>
 
 <section id="cmd" class="sea"><h2>자주 쓰는 명령어</h2><p>수첩으로도 다 할 수 있지만, 급할 때는 명령어가 빨라요.</p><div class="two" style="gap:0 40px"><table><tbody id="c1"></tbody></table><table style="margin-top:16px"><tbody id="c2"></tbody></table></div></section>
 <section id="legal"><h2>약관과 개인정보</h2><p>서버에 들어오면 아래 두 문서에 동의한 것으로 봐요. 방송 연동을 쓰는 스트리머는 꼭 읽어 주세요.</p>
@@ -252,7 +267,7 @@ nav a.on{background:var(--sea);color:#fff}
 <p>내용이 바뀌면 시행 7일 전부터 이 안내서와 게임 안 공지로 알립니다.</p>
 </article>
 </section>
-<footer class="small"><p><a href="#terms">이용약관</a> · <a href="#privacy">개인정보처리방침</a></p><p>이 서버는 Mojang Studios나 Microsoft의 공식 서비스가 아니며 승인이나 제휴를 받지 않았습니다. 치지직, 숲과도 제휴 관계가 없습니다.</p><p>사진은 모두 서버 텍스처팩에 셰이더(Complementary Reimagined)를 켜고 찍은 실제 게임 화면이에요. 셰이더가 없으면 조금 다르게 보여요. 값과 확률은 2026년 12월 18일 기준이고 서버 주인이 바꿀 수 있습니다.</p></footer>
+<footer class="small"><p><a href="#terms">이용약관</a> · <a href="#privacy">개인정보처리방침</a></p><p>이 서버는 Mojang Studios나 Microsoft의 공식 서비스가 아니며 승인이나 제휴를 받지 않았습니다. 치지직, 숲과도 제휴 관계가 없습니다.</p><p>사진은 모두 서버 텍스처팩에 셰이더(Complementary Reimagined)를 켜고 찍은 실제 게임 화면이에요. 셰이더가 없으면 조금 다르게 보여요. 값과 확률은 2026년 12월 18일 기준이고 바뀔 수 있어요.</p></footer>
 
 <script>{
 const $=i=>document.getElementById(i),won=n=>n>=1e8?(n/1e8).toLocaleString()+'억 원':n>=1e4?(n/1e4).toLocaleString()+'만 원':n?n+'원':'무료';
@@ -260,7 +275,7 @@ $('kinds').innerHTML=[['timing','바늘이 초록 칸에 올 때 스페이스바
 $('up').innerHTML=[[0,100,0],[5,75,0],[10,50,0],[15,40,3],[18,31,6],[20,25,8],[23,18,14],[25,14,18],[29,5,30]].map(([l,a,b])=>`<div class="bar"><span>+${l} → +${l+1}</span><i><u style="width:${a}%"></u><s style="width:${b}%"></s></i><span>${a}%${b?' / '+b+'%':''}</span></div>`).join('');
 $('lands').innerHTML=[['hangang','한강',0,'배 필요 없음','무지개 분수 다리와 궁궐 대문'],['inland','내륙 산간',2e5,'오리배','벚꽃 호수와 폭포'],['west','서해',13e5,'마호가니 보트','풍차 섬과 폭포 바위, 염전'],['south','남해',95e5,'통통배','기암괴석 사이의 거북선'],['east','동해',35e6,'벚꽃 돛단배','불 밝힌 고깃배와 청룡 바위'],['jeju','제주',85e6,'럭셔리 요트','한라산과 거대 돌하르방'],['deep','여서도 심해',15e7,'노란 잠수함','빛나는 수정 바위와 크라켄'],['egypt','이집트 나일강',23e7,'파라오의 태양배','사막과 피라미드, 스핑크스'],['amazon','브라질 아마존',15e8,'거북선','등불 걸린 어미 나무'],['norway','노르웨이 피오르',21e8,'해적선','빙산과 설산, 바이킹 배'],['hawaii','하와이',46e8,'하늘고래호','용암이 흐르는 화산']].map(([i,n,p,b,t])=>`<figure><img src="r_${i}.jpg" alt="${n} 풍경"><figcaption><b>${n}</b>${t}<br>허가증 ${won(p)}, ${b}</figcaption></figure>`).join('');
 $('ships').innerHTML=[['대나무 뗏목',0,10,0],['오리배',5e4,25,3],['마호가니 보트',3e5,45,6],['통통배',1e6,85,10],['벚꽃 돛단배',6e6,130,14],['럭셔리 요트',2e7,210,18],['노란 잠수함',3e7,300,22],['파라오의 태양배',6e7,330,24],['거북선',2e8,400,27],['해적선',4e8,480,30],['하늘고래호',8e8,600,34]].map(([n,p,d,b])=>`<tr><td><b>${n}</b></td><td>${won(p)}</td><td>${d}m</td><td>${b?b+'% 빠르게':'없음'}</td></tr>`).join('');
-$('don').innerHTML=[['1,000원','웅카스 1개','마시면 피로도 50이 바로 차요.'],['3,000원','세금 징수','게임머니 1,000~20,000원을 걷어 가요. 모자라면 가진 만큼만.'],['5,000원','고급 상자 3개','안에 든 상자 종류는 서버 주인이 바꿀 수 있어요.'],['10,000원','감옥 사우나','5~10분 동안 갇혀요. 놀이 한 번에 20초씩 줄어요.'],['30,000원','골드 상자','게임머니 10만~1,000만 원. 큰 금액일수록 드물어요.'],['100,000원','낚시대 강제 파괴','손에 든 낚시대, 기본 낚시대를 들었으면 가방에서 가장 좋은 것이 부서져요. 대의 조각만 남습니다.'],['300,000원','인벤토리 전체 초기화','가방을 비우고 만남의 항구에서 대나무 낚시대와 어망으로 다시 시작해요. 돈, 도감, 칭호, 배, 허가증은 그대로예요.']].map(([a,b,c])=>`<div class="don"><b>${a}</b><div><h3>${b}</h3>${c}</div></div>`).join('');
+$('don').innerHTML=[['1,000원','웅카스 1개','마시면 피로도 50이 바로 차요.'],['3,000원','세금 징수','게임머니 1,000~20,000원을 걷어 가요. 모자라면 가진 만큼만.'],['5,000원','고급 상자 3개','고급 낚시대 상자 세 개를 받아요.'],['10,000원','감옥 사우나','5~10분 동안 갇혀요. 놀이 한 번에 20초씩 줄어요.'],['30,000원','골드 상자','게임머니 10만~1,000만 원. 큰 금액일수록 드물어요.'],['100,000원','낚시대 강제 파괴','손에 든 낚시대, 기본 낚시대를 들었으면 가방에서 가장 좋은 것이 부서져요. 대의 조각만 남습니다.'],['300,000원','인벤토리 전체 초기화','가방을 비우고 만남의 항구에서 대나무 낚시대와 어망으로 다시 시작해요. 돈, 도감, 칭호, 배, 허가증은 그대로예요.']].map(([a,b,c])=>`<div class="don"><b>${a}</b><div><h3>${b}</h3>${c}</div></div>`).join('');
 const c=[['메뉴','낚시 수첩 열기'],['판매','물고기 팔기'],['상점','낚시 상점'],['도감','물고기 도감'],['이동','지도와 지역 이동'],['스폰','만남의 항구로'],['온천','온천섬으로'],['집','내 집으로'],['배','배 고르기'],['상자','낚시대 상자'],['조각','조각 교환소'],['스킬','루트 스킬 쓰기'],['칭호','칭호 고르기'],['닉네임','닉네임 바꾸기']],r=a=>a.map(([x,y])=>`<tr><td><code>/낚시 ${x}</code></td><td>${y}</td></tr>`).join('');
 $('c1').innerHTML=r(c.slice(0,7));$('c2').innerHTML=r(c.slice(7));
 // 줄다리기 연습: 게임과 같은 빠르기(0.05초마다 한 번)
