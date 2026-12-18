@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>낚시 서버 안내서</title>
+<meta name="claude:search" content="마인크래프트 낚시 서버를 처음 하는 스트리머와 시청자를 위한 한국어 안내서. 줄 당기기를 직접 연습하고 낚시, 어망, 네임드 물고기, 강화, 상자, 배와 지역, 온천, 감옥 사우나, 후원 효과를 게임 그림과 표로 봅니다. 노을빛 바다 풍경의 위키, 튜토리얼, 공략집. 치지직과 숲 방송 후원 연동 방법, 이용약관과 개인정보처리방침도 함께 실려 있습니다.">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f8,#20131f);--ink:light-dark(#2b1526,#fbe9f0);--soft:light-dark(#6d4a62,#d3afc3);--pink:light-dark(#f7bdd2,#5a2746);--sea:light-dark(#0d5f79,#0b4558);--line:light-dark(#e7bccd,#5b3650);--go:#37b24d;--card:light-dark(#fff,#2e1c2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Do Hyeon","Malgun Gothic",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,42px);margin-bottom:12px}h3{font-size:23px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+img{display:block;max-width:100%;height:auto;border-radius:6px}
+section,.hero,footer{padding:clamp(34px,5vw,64px) max(16px,calc((100vw - 1180px)/2))}
+.hero{background:linear-gradient(#0d223a55,#0d223a99),url(img/harbor.jpg) center 40%/cover;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;min-height:min(680px,90vh)}
+.hero p{font-size:18px;text-shadow:0 1px 6px #0009}.hero h1{text-shadow:0 2px 12px #0009}
+.sea{background:var(--sea);color:#fff;--soft:#d2ecf4;--line:#ffffff38;--card:#ffffff18}
+.pink{background:var(--pink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px max(16px,calc((100vw - 1180px)/2))}
+nav a{flex:none;color:inherit;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}nav a:hover{background:var(--pink)}
+.scroll{overflow-x:auto}
+.two,.three,.four{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.two.mid{align-items:center}
+figure{margin:0}#kinds img{width:100%}#lands img{aspect-ratio:16/9;object-fit:cover;width:100%}figcaption{margin-top:8px;font-size:15px;line-height:1.5}figcaption b{display:block;font-size:17px}
+ol.steps{list-style:none;counter-reset:n;margin:20px 0 0;padding:0;display:grid;gap:14px}
+ol.steps li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+ol.steps li::before{content:counter(n);font:26px/40px "Do Hyeon",sans-serif;text-align:center;background:var(--go);color:#fff;border-radius:50%;height:40px}
+ol.steps div{padding-top:6px}
+.small{font-size:15px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:16px;font-variant-numeric:tabular-nums}
+th{text-align:start;font-size:14px;color:var(--soft);font-weight:600}th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+kbd{font:700 14px/1 "IBM Plex Sans KR",sans-serif;background:var(--card);color:inherit;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:3px 7px;white-space:nowrap}
+code{font:600 15px/1.5 Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px;overflow-wrap:anywhere}
+.warn{background:#c92a2a;color:#fff;border-radius:8px;padding:20px 24px}.warn ul{margin:8px 0 0;padding-left:20px}.warn p{margin:0}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:12px;align-items:center;margin:7px 0;font-size:15px}
+.bar i{display:flex;height:22px;border-radius:4px;background:var(--line);overflow:hidden}.bar u{background:var(--go)}.bar s{background:#e03131}
+.don{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.don b{font:28px/1 "Do Hyeon",sans-serif}
+/* 연습판 */
+.touch{display:none}@media(hover:none){.touch{display:inline}.mouse{display:none}}
+#game{background:#5a3820;border:3px solid #d9a441;border-radius:12px;padding:14px;box-shadow:0 10px 30px #0007;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#say{background:#fff3d6;color:#1f6b33;font:23px/1.2 "Do Hyeon",sans-serif;text-align:center;padding:10px;border-radius:6px;min-height:48px}
+#say.bad{background:#d62828;color:#fff}#say.low{color:#1c5fa8}
+#zone{position:relative;display:grid;grid-template-columns:20fr 40fr 20fr 20fr;margin:12px 0;border:3px solid #2c1a0e;border-radius:6px;font:19px/50px "Do Hyeon",sans-serif;text-align:center;color:#fff}
+#zone span:nth-child(1){background:#2f6fc4}#zone span:nth-child(2){background:#2f9e44}#zone span:nth-child(3){background:#c77700}#zone span:nth-child(4){background:#d62828}
+#pin{position:absolute;top:-8px;bottom:-8px;width:8px;margin-left:-4px;background:#fff;border:2px solid #222;border-radius:4px}
+.meter{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:15px;font-weight:600;margin:6px 0}
+.meter i{height:14px;background:#2c1a0e;border-radius:7px;overflow:hidden;display:block}.meter u{display:block;height:100%}
+#reel{width:100%;min-height:96px;margin-top:10px;border:0;border-radius:8px;background:#2b8a3e;color:#fff;font:24px "Do Hyeon",sans-serif;cursor:pointer;touch-action:none;box-shadow:inset 0 -5px #0003}
+#reel:active,#reel.on{background:#1f6b2e}#reel:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{background:var(--sea);color:#d2ecf4;display:grid;gap:10px}footer a{color:#fff}
+section>p:first-of-type{font-size:18px}
+figure img{box-shadow:0 8px 22px #0003}
+nav a.on{background:var(--sea);color:#fff}
+#legal{background:var(--card)}.legal-nav{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 32px}.legal-nav a{color:inherit;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none}.legal-nav a:hover{background:var(--pink)}
+.doc{max-width:820px;margin-bottom:56px}.doc h2{font-size:clamp(28px,4vw,36px)}.doc h3{font-size:22px;margin-top:30px}.doc ul{margin:0 0 12px;padding-left:22px}.doc li{margin:4px 0;max-width:66ch}.doc table{margin:4px 0 14px}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.three,.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:861px) and (max-width:1000px){.hero{gap:20px}}
+@media(max-width:600px){nav{position:static}.three{grid-template-columns:minmax(0,1fr)}.don{grid-template-columns:96px minmax(0,1fr)}.don b{font-size:22px}.bar{grid-template-columns:74px minmax(0,1fr) 74px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<div class="hero"><div>
+<h1>낚시 서버 안내서</h1>
+<p style="margin-top:16px">우클릭을 누르면 감고, 떼면 풀어요. 줄을 초록 칸에 두고 물고기를 끝까지 끌어오면 됩니다.</p>
+<p>방송 전에 여기서 손맛을 먼저 익혀 보세요. 게임과 똑같이 우클릭으로 감아요.</p></div>
+<div id="game"><div id="say" aria-live="off">꾹 눌러 감아 보세요</div>
+<div id="zone"><span>느슨</span><span>좋아요!</span><span>조심</span><span>위험</span><div id="pin"></div></div>
+<div class="meter"><span>거리</span><i><u id="dist" style="background:#4dabf7"></u></i><span id="distn"></span></div>
+<div class="meter"><span>바늘</span><i><u id="hook" style="background:#51cf66"></u></i><span id="hookn"></span></div>
+<button id="reel" type="button"><span class="mouse">여기를 우클릭으로 꾹 눌러 감기</span><span class="touch">꾹 눌러 감기</span></button></div></div>
+
+<nav class="scroll" aria-label="차례"><a href="#start">처음 10분</a><a href="#fish">낚시</a><a href="#net">어망</a><a href="#named">네임드</a><a href="#gear">강화와 상자</a><a href="#sea">배와 지역</a><a href="#rest">온천과 감옥</a><a href="#level">레벨과 칭호</a><a href="#donate">후원</a><a href="#voice">음성 대화</a><a href="#cmd">명령어</a><a href="#legal">약관</a></nav>
+
+<section id="start"><h2>처음 10분은 이렇게 하세요</h2>
+<div class="two"><ol class="steps">
+<li><div><b>만남의 항구에 도착해요.</b> 30,000원, 대나무 낚시대, 어망, 낚시 수첩을 받습니다. 항구 앞바다에는 물고기가 없어요.</div></li>
+<li><div><b>수첩을 우클릭해요.</b> 웅크리고 <kbd>F</kbd>를 눌러도 열려요. 거의 모든 기능이 여기 있습니다.</div></li>
+<li><div><b>지도 · 이동에서 한강으로 가요.</b> 허가증 없이 갈 수 있는 첫 낚시터예요.</div></li>
+<li><div><b>물에 낚시대를 던져 몇 마리 잡아요.</b> 상점에서 지렁이(100원)를 사 두면 입질이 빨라져요.</div></li>
+<li><div><b>물고기를 팔아요.</b> 수첩 상점에서 바로 팔거나, 항구의 생선 상인에게 10% 더 받고 팔아요.</div></li>
+<li><div><b>50,000원을 모아 오리배를 사요.</b> 더 깊은 곳에 줄이 닿아 희귀, 영웅 물고기를 만날 수 있어요.</div></li></ol>
+<figure><img src="img/m_book.jpg" alt="낚시 수첩 첫 화면" style="width:100%"><figcaption><b>낚시 수첩</b>도감, 상점, 지도, 부품, 상자, 배, 레벨, 칭호가 한 화면에 있어요. 기본 낚시대와 어망, 수첩은 버려지지 않습니다.</figcaption></figure></div></section>
+
+<section id="fish" class="sea"><h2>낚시: 초록 칸을 지키고, 뛰면 손을 떼세요</h2>
+<div class="three">
+<figure><img src="img/f_wait.jpg" alt="입질을 기다리는 화면"><figcaption><b>던지고 기다리기</b>우클릭으로 던져요. 입질까지 보통 4~12초이고 미끼, 배, 낚시대가 좋으면 짧아져요.</figcaption></figure>
+<figure><img src="img/f_bite.jpg" alt="입질 화면"><figcaption><b>입질이 오면 우클릭</b>큰 글씨가 뜰 때 바로 챔질하세요. 늦으면 그냥 가 버려요.</figcaption></figure>
+<figure><img src="img/f_good.jpg" alt="줄 장력이 초록 칸에 있는 화면"><figcaption><b>꾹 눌러 감기</b>누르면 바늘이 오른쪽, 떼면 왼쪽으로 가요. 짧게 눌렀다 떼며 초록 칸을 지키세요.</figcaption></figure>
+<figure><img src="img/f_shake.jpg" alt="바늘털이 경고 화면"><figcaption><b>바늘털이! 손을 떼세요</b>물고기가 뛰는 동안 감으면 바늘이 크게 닳아요. 바늘이 다 닳으면 놓칩니다.</figcaption></figure>
+<figure><img src="img/f_catch.jpg" alt="쏘가리를 잡은 화면"><figcaption><b>거리 0m면 성공</b>낚은 물고기는 도감에 저절로 등록돼요.</figcaption></figure>
+<div><h3>놓치는 이유 네 가지</h3><p>빨간 칸에서 계속 감으면 줄이 끊어져요.</p><p>파란 칸에 2초쯤 두면 바늘이 빠져요.</p><p>바늘털이 때 감거나 너무 오래 끌면 바늘이 닳아요.</p><p>낚시대보다 세 등급 이상 높은 물고기는 거의 못 잡아요.</p></div></div>
+<div class="two" style="margin-top:40px"><div><h3>깊을수록 귀한 물고기가 나와요</h3><p>선착장에서 멀어질수록 물이 깊고, 좋은 배일수록 줄이 깊이 내려가요. 배 없이 땅에서 던지면 5m까지만 닿습니다. 깊은 곳의 물고기는 값도 최대 40% 더 받아요.</p><p class="small">제철이 아니면 잘 안 나오고, 밤에만 잘 무는 물고기도 있어요. 잡은 물고기의 제철은 도감에서 볼 수 있어요.</p></div>
+<table><thead><tr><th>지역 최대 수심의</th><th>나오기 시작하는 등급</th></tr></thead><tbody><tr><td>어디서나</td><td>일반, 고급</td></tr><tr><td>12%부터</td><td>희귀</td></tr><tr><td>35%부터</td><td>영웅</td></tr><tr><td>60%부터</td><td>전설</td></tr></tbody></table></div>
+<table class="stack" style="margin-top:32px"><thead><tr><th>미끼</th><th>값</th><th>효과</th></tr></thead><tbody><tr><td>지렁이</td><td>100원</td><td>입질 15% 빠르게</td></tr><tr><td>떡밥</td><td>500원</td><td>입질 30% 빠르게</td></tr><tr><td>생새우</td><td>1,500원</td><td>입질 10% 빠르게, 큰 물고기 확률 +25%</td></tr></tbody></table></section>
+
+<section id="net"><h2>어망: 떼가 뭉치는 순간 한 번에</h2>
+<div class="two mid"><figure><img src="img/k_net.jpg" alt="어망 화면. 물고기 여덟 마리 중 환한 것만 걸린다"><figcaption>환한 물고기 수가 지금 던지면 걸리는 마릿수예요.</figcaption></figure>
+<figure><img src="img/k_haul.jpg" alt="어망을 끌어올리는 화면"><figcaption>던진 뒤에는 <kbd>A</kbd> <kbd>D</kbd>를 번갈아 눌러 끌어올려요.</figcaption></figure></div>
+<div class="two"><ol class="steps" style="margin-top:0"><li><div>어망을 들고 <b>넓은 물을 보고 우클릭</b>하면 물고기 떼 8마리가 나타나요.</div></li><li><div>14초 동안 떼가 퍼졌다 뭉쳤다 해요. 떼를 겨누고 <b>환한 물고기가 많을 때 다시 우클릭</b>하세요.</div></li><li><div><kbd>A</kbd>와 <kbd>D</kbd>를 번갈아 눌러 막대를 채우면 전부 건져요. 실패하면 절반이 빠져나가요.</div></li></ol>
+<div><img src="img/n_win.jpg" alt="대풍어 화면" style="margin-bottom:16px"><h3>7마리 이상이면 대풍어</h3><p>끌어올리기까지 성공하면 값을 1.5배로 받아요.</p><p>한 번 던지면 4분 쉬어야 하고 피로도 3을 써요. 어망에는 떼 지어 다니는 작은 물고기만 걸리니, 큰 물고기는 낚시대로 노리세요.</p></div></div></section>
+
+<section id="named" class="pink"><h2>네임드: 지역마다 사는 괴물 물고기</h2>
+<p>입질할 때 1~3% 확률로 나타나요. 얕은 곳은 1%, 중간은 2%, 가장 깊은 곳은 3%입니다. 패턴을 지역에 따라 3~5번 깨면 지치고, 3번 놓치면 달아나요. 이기면 파괴방지 스크롤도 줍니다.</p>
+<div class="four" id="kinds"></div></section>
+
+<section id="gear"><h2>강화와 상자로 낚시대 키우기</h2>
+<p>낚시대는 대, 릴, 줄, 찌로 이루어져요. 부품은 상자에서 뽑고 수첩의 부품 교체에서 갈아 끼웁니다. 등급은 일반, 고급, 희귀, 영웅, 전설, 한정, 신화 순으로 좋아져요.</p>
+<div class="warn"><h3>강화하기 전에 꼭 읽으세요</h3><p>강화는 만남의 항구 대장장이에게만 할 수 있고, 실패해도 단계는 내려가지 않아요. 하지만 +15부터는 부서질 수 있습니다.</p><ul><li>부서지면 릴, 줄, 찌가 모두 사라져요.</li><li>강화 단계와 인챈트도 사라져요.</li><li>대는 조각으로 남아 조각 교환소에서 되찾을 수 있어요.</li><li>파괴방지 스크롤(500만 원)을 켜면 부서지지 않아요. 높이 올릴수록 한 번에 더 많이 써요. +15~19는 1장, +20~24는 2장, +25~27은 3장, +28부터는 5장이에요.</li><li>대를 바꿔 끼우면 강화가 +0으로 돌아가요.</li></ul></div>
+<div class="two"><div><h3>강화 한 번의 확률</h3><p class="small">초록은 성공, 빨강은 스크롤이 없을 때 파괴. 나머지는 그대로예요.</p><div id="up"></div></div>
+<figure><img src="img/m_enhance.jpg" alt="강화 화면" style="width:100%"><figcaption>성공 확률과 파괴 확률, 비용이 화면에 그대로 나와요.</figcaption></figure></div>
+<h3 style="margin-top:40px">낚시대 상자</h3>
+<table class="stack"><thead><tr><th>상자</th><th>값</th><th>한 등급 위</th><th>한정 부품</th><th>신화 부품</th></tr></thead><tbody><tr><td>고급</td><td>50,000원</td><td>4%</td><td>없음</td><td>0.01%</td></tr><tr><td>희귀</td><td>300,000원</td><td>3%</td><td>없음</td><td>0.03%</td></tr><tr><td>영웅</td><td>900,000원</td><td>2%</td><td>0.5%</td><td>0.1%</td></tr><tr><td>전설</td><td>5,000,000원</td><td>4% (한정)</td><td>왼쪽과 같음</td><td>0.4%</td></tr><tr><td>한정, 신화</td><td>이벤트 상품</td><td colspan="3">상점에서 팔지 않아요</td></tr></tbody></table>
+<div class="two mid"><figure><img src="img/m_enchant.jpg" alt="인챈트 화면" style="width:100%"></figure><div><h3>인챈트는 세 칸</h3><p>칸을 누르면 돈을 내고 하나를 뽑아요. I단계 40%, II 30%, III 18%, IV 9%, V 3%입니다.</p><p>다시 뽑으면 그 칸에 있던 것은 사라지니, 좋은 것이 나왔으면 멈추세요. 뽑는 값은 낚시대 등급이 높을수록 비싸요.</p></div></div></section>
+
+<section id="sea" class="sea"><h2>배를 사야 다음 바다가 열려요</h2>
+<p>새 지역에 가려면 앞 지역의 허가증, 정해진 배(또는 더 좋은 배), 허가증 값이 모두 필요해요.</p>
+<div class="three" id="lands"></div>
+<div class="two"><div><h3>배 모는 법</h3><p>배 아이템을 들고 물에 우클릭하면 배가 떠요. 배를 우클릭하면 조종석에 앉습니다.</p><p><kbd>W</kbd> <kbd>S</kbd> 앞뒤, <kbd>A</kbd> <kbd>D</kbd> 방향, <kbd>스페이스바</kbd> 경적. 멈춘 뒤 <kbd>Shift</kbd>를 누르면 갑판으로 나가 낚시할 수 있어요.</p></div><div><h3>띄워만 놔도 도움이 돼요</h3><p>좋은 배는 어군탐지기가 있어 입질을 3~34% 빠르게 해요. 친구도 배에 타면 함께 받습니다.</p><p>모든 지역을 열면 30억 원짜리 탈출권을 살 수 있어요.</p></div></div>
+<table class="stack"><thead><tr><th>배</th><th>값</th><th>닿는 수심</th><th>입질</th></tr></thead><tbody id="ships"></tbody></table></section>
+
+<section id="rest"><h2>지치면 온천, 사고 치면 사우나</h2>
+<div class="two"><figure><img src="img/onsen.jpg" alt="온천섬 풍경"><figcaption><b>피로도 200</b>0이 되면 낚시대도 어망도 못 던져요. 수첩의 스폰 · 온천에서 온천섬으로 가 탕에 몸을 담그면 2분 만에 가득 찹니다. 웅카스를 마시면 바로 50이 차요.</figcaption></figure>
+<figure><img src="img/jail.jpg" alt="감옥 사우나에서 부채질하는 화면. 위쪽 판의 바람이 초록 칸에 오면 누른다"><figcaption><b>감옥 사우나</b>시간이 다 되면 저절로 나가요. 위쪽 판에서 초록색 카드가 지금 할 수 있는 놀이예요. 네 가지 놀이를 성공할 때마다 20초씩 줄어들고, 같은 놀이는 잠시 쉬어야 하니 돌아가며 하세요.</figcaption></figure></div>
+<div class="two"><table><thead><tr><th>낚은 것</th><th>쓰는 피로도</th></tr></thead><tbody><tr><td>일반, 고급, 희귀</td><td>1</td></tr><tr><td>영웅</td><td>2</td></tr><tr><td>전설, 어망 한 번</td><td>3</td></tr><tr><td>네임드</td><td>5</td></tr></tbody></table>
+<table class="stack"><thead><tr><th>놀이</th><th>하는 법</th></tr></thead><tbody><tr><td>달걀 굽기</td><td>바구니의 달걀을 불가마에 올리고, 초록 칸에서 우클릭해 꺼내 먹기</td></tr><tr><td>부채질</td><td>금색 판에서 웅크려 시작. 바람이 초록 칸에 올 때 Shift, 5번 중 3번 성공</td></tr><tr><td>얼음 수건</td><td>수건을 얼음물에 적셔 불가마에 던지기</td></tr><tr><td>장작 나르기</td><td>장작을 불가마에 세 번 넣기</td></tr></tbody></table></div></section>
+
+<section id="level" class="pink"><h2>레벨 5부터 내 방식을 골라요</h2>
+<p>물고기를 낚으면 레벨이 올라요. 루트를 하나 고르면 레벨 5, 10, 20, 30, 40, 50에서 능력이 열리고, 10에서 스킬을 배웁니다. 낚시대나 어망을 들고 <kbd>F</kbd>를 누르면 써요. 네 루트의 벌이는 비슷하니 좋아하는 방식으로 고르면 됩니다. 처음 고르는 건 공짜이고, 바꿀 때는 직업 변경권 1,000만 원이 들어요.</p>
+<div class="four"><div><h3>대물 사냥꾼</h3><p>큰 물고기와 네임드. 스킬을 쓰면 90초 동안 네임드 확률이 2배예요.</p></div><div><h3>어망꾼</h3><p>한꺼번에 많이. 스킬을 쓰면 쉬고 있는 어망을 바로 다시 던져요.</p></div><div><h3>장사꾼</h3><p>같은 물고기로 더 많은 돈. 가장 비싼 5마리를 50% 비싸게 팔아요.</p></div><div><h3>탐험가</h3><p>새롭고 귀한 물고기. 90초 동안 입질이 40% 빨라져요.</p></div></div>
+<div class="two"><div><h3>항구의 상인들</h3><p>수집가는 찾는 물고기 세 종류를 두 배 값에 사요. 3시간 뒤 주문이 바뀔 때까지 몇 마리든, 몇 번이든 팔 수 있어요.</p><p>한정 상인은 1시간마다 특가 상품이 바뀝니다.</p></div><div><h3>칭호와 유일 칭호</h3><p>칭호는 채팅 이름 앞에 붙어요. 유일 칭호와 유일 낚시대는 서버에서 단 한 사람만 가질 수 있고, 얻는 법은 비밀이에요.</p><p>섬 곳곳에 숨어 사는 사람들이 힌트를 들려줍니다. 보름달이 뜨는 밤에는 채팅으로 알려 드려요.</p></div></div></section>
+
+<section id="donate"><h2>후원 금액마다 일어나는 일</h2>
+<p>사이 금액은 바로 아래 금액의 효과가 나와요. 예를 들어 12,000원은 10,000원 효과입니다.</p><div id="don"></div>
+<div class="two"><div><h3>치지직, 숲과 연결하기</h3><ol class="steps" style="margin-top:8px">
+<li><div>게임에서 <code>/낚시 연동</code>을 치고 <b>[치지직 계정 연결하기]</b> 또는 <b>[숲 계정 연결하기]</b>를 눌러요.</div></li>
+<li><div>열린 공식 로그인 화면에서 본인 계정으로 동의해요. 비밀번호는 서버로 오지 않아요.</div></li>
+<li><div><b>치지직은 여기서 끝.</b> 숲은 완료 화면의 주소를 OBS에 <b>브라우저 소스</b>로 하나 추가하세요. 방송 화면에는 아무것도 안 보여요.</div></li></ol>
+<p class="small" style="margin-top:12px">별풍선 1개는 100원으로 쳐요. 애드벌룬은 효과가 없어요. 끊을 때는 <code>/낚시 연동 해제 치지직</code> 또는 <code>/낚시 연동 해제 숲</code>을 치세요. <b>연결 주소가 보이는 화면은 방송에 내보내지 마세요.</b></p></div>
+<div><h3>방송 전에 시험하기</h3><p>관리자는 채팅에 이렇게 쳐 보면 돼요.</p><p><code>/낚시 후원 닉네임 1000 후원자이름</code></p><p>낚시대 파괴나 인벤 초기화는 그 전의 가방을 적어 둬요. 잘못 눌렀으면 되돌릴 수 있어요.</p><p><code>/낚시 후원 복구 닉네임</code></p></div></div></section>
+
+<section id="voice" class="pink"><h2>게임 안에서 목소리로 대화하기</h2>
+<p>가까이 있는 사람끼리 목소리가 들려요. 다가갈수록 크게 들리고, 48칸 넘게 멀어지면 안 들립니다. 말하고 들으려는 사람은 모드를 한 번 깔아야 해요. 안 깔아도 접속과 낚시는 할 수 있어요.</p>
+<div class="two"><div><h3>처음 한 번만 설치하기</h3><ol class="steps">
+<li><div><b>Fabric을 깔아요.</b> <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener" style="color:inherit">fabricmc.net</a>에서 설치 프로그램을 받아 버전을 <b>26.3</b>으로 고르고 설치해요. Iris를 설치할 때 Fabric 방식으로 깔았다면 건너뛰세요.</div></li>
+<li><div><b>음성 모드를 받아요.</b> <a href="https://modrinth.com/plugin/simple-voice-chat/versions?g=26.3&amp;l=fabric" target="_blank" rel="noopener" style="color:inherit">Modrinth의 Simple Voice Chat</a>에서 26.3, Fabric용 파일 <code>voicechat-fabric-2.6.28+26.3.jar</code>를 받습니다.</div></li>
+<li><div><b>모드 폴더에 넣어요.</b> 윈도우 키와 R을 누르고 <code>%appdata%\.minecraft\mods</code>를 열어 넣어요. Iris 전용 설치라면 <code>.minecraft\iris-reserved\26.3</code>에 넣으세요.</div></li>
+<li><div><b>Fabric 또는 Iris 프로필로 게임을 켜고</b> 서버에 들어와 <kbd>V</kbd>를 눌러요. 처음에는 마이크와 스피커를 고르는 안내가 나옵니다.</div></li></ol></div>
+<div><h3>쓰는 키</h3><table><tbody><tr><td><kbd>V</kbd></td><td>음성 메뉴. 마이크, 소리 크기, 말하기 방식을 바꿔요</td></tr><tr><td><kbd>M</kbd></td><td>내 마이크 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>음성 대화 전체 끄고 켜기</td></tr><tr><td><kbd>H</kbd></td><td>화면의 음성 표시 숨기기</td></tr></tbody></table>
+<p style="margin-top:16px">말하기는 키를 누르는 동안만 켜지는 방식과 말하면 저절로 켜지는 방식 중에서 골라요.</p>
+<h3 style="margin-top:24px">방송할 때</h3><p>근처 사람의 목소리도 게임 소리와 함께 방송에 나가요. 쉬는 동안에는 <kbd>M</kbd>으로 마이크를 꺼 두세요.</p>
+<h3 style="margin-top:24px">연결이 안 될 때</h3><p>화면에 전선이 끊긴 표시가 계속 보이면 서버 주인에게 UDP 24454 포트가 열려 있는지 물어보세요.</p></div></div></section>
+
+<section id="cmd" class="sea"><h2>자주 쓰는 명령어</h2><p>수첩으로도 다 할 수 있지만, 급할 때는 명령어가 빨라요.</p><div class="two" style="gap:0 40px"><table><tbody id="c1"></tbody></table><table style="margin-top:16px"><tbody id="c2"></tbody></table></div></section>
+<section id="legal"><h2>약관과 개인정보</h2><p>서버에 들어오면 아래 두 문서에 동의한 것으로 봐요. 방송 연동을 쓰는 스트리머는 꼭 읽어 주세요.</p>
+<div class="legal-nav"><a href="#terms">이용약관</a><a href="#privacy">개인정보처리방침</a></div>
+<article class="doc" id="terms"><h2>이용약관</h2>
+<p class="small">시행일 2026년 12월 18일</p>
+
+<h3>1. 서버 소개</h3>
+<p>이 약관은 낚시 서버(이하 "서버")를 쓰는 모든 사람에게 적용됩니다. 서버에 접속하면 이 약관과 개인정보처리방침에 동의한 것으로 봅니다.</p>
+<p>이 서버는 Mojang Studios나 Microsoft의 공식 서비스가 아니며, 이들의 승인이나 제휴를 받지 않았습니다. 치지직(네이버), 숲(SOOP)과도 제휴 관계가 없으며, 두 플랫폼의 공개 API로 후원 알림만 받습니다.</p>
+
+<h3>2. 게임 재화와 아이템</h3>
+<ul>
+<li>게임 머니, 물고기, 낚시대, 배, 칭호 등은 게임 안에서만 쓰는 것이며 현금 가치가 없습니다.</li>
+<li>게임 재화와 아이템을 현금이나 다른 물건과 바꾸는 거래는 금지합니다.</li>
+<li>밸런스 조정, 오류 수정, 시즌 정리를 위해 값과 확률이 바뀌거나 기록이 초기화될 수 있습니다. 큰 변경은 미리 알립니다.</li>
+</ul>
+
+<h3>3. 방송 후원과 게임 효과</h3>
+<ul>
+<li>시청자의 후원은 치지직·숲과 스트리머 사이의 거래입니다. 서버는 후원 금액을 받지 않으며, 알림을 받아 게임 효과만 냅니다.</li>
+<li>후원 환불은 각 플랫폼의 정책을 따르며, 서버가 처리할 수 없습니다.</li>
+<li>후원 효과(세금, 감옥, 낚시대 파괴, 가방 초기화 등)는 방송 재미를 위한 것이며 원칙적으로 되돌리지 않습니다. 서버 오류로 잘못 난 효과는 운영자가 확인한 뒤 복구합니다.</li>
+<li>방송 연동은 스트리머 본인의 계정으로만 해야 합니다.</li>
+</ul>
+
+<h3>4. 하면 안 되는 일</h3>
+<ul>
+<li>핵, 매크로, 자동 낚시 프로그램, 버그를 일부러 이용하는 행위</li>
+<li>욕설, 혐오 표현, 괴롭힘, 다른 방송 방해</li>
+<li>다른 사람의 개인정보나 연동 주소를 퍼뜨리는 행위</li>
+<li>다른 사람의 계정으로 접속하거나 방송을 연동하는 행위</li>
+<li>게임 재화와 아이템의 현금 거래</li>
+</ul>
+
+<h3>5. 제재</h3>
+<p>위 규칙을 어기면 정도에 따라 경고, 게임 안 처벌, 기록 회수, 접속 제한을 할 수 있습니다. 제재에 이의가 있으면 문의처로 알려 주세요.</p>
+
+<h3>6. 책임의 한계</h3>
+<p>서버는 개인이 운영하는 무료 서비스입니다. 점검, 장애, 호스팅 문제, 플랫폼 API 변경으로 접속이나 후원 연동이 잠시 안 될 수 있습니다. 운영자의 고의나 큰 잘못이 없는 한, 이로 인한 게임 기록 손실이나 방송 차질에 대해 책임지지 않습니다. 다만 백업으로 되살릴 수 있는 기록은 최대한 되살립니다.</p>
+
+<h3>7. 약관 변경과 문의</h3>
+<p>약관이 바뀌면 시행 7일 전부터 이 안내서와 게임 안 공지로 알립니다. 문의는 (문의 받을 이메일 또는 연락 방법)으로 해 주세요.</p>
+</article>
+
+<article class="doc" id="privacy"><h2>개인정보처리방침</h2>
+<p class="small">시행일 2026년 12월 18일</p>
+<p>낚시 서버(이하 "서버")는 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」에 따라 아래와 같이 처리합니다. 서버는 게임과 방송 연동에 꼭 필요한 정보만 받습니다.</p>
+
+<h3>1. 받는 개인정보와 쓰는 곳</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>언제</th><th>받는 정보</th><th>쓰는 곳</th></tr></thead><tbody>
+<tr><td>게임에 접속할 때 (필수)</td><td>마인크래프트 닉네임, 고유 번호(UUID), 접속 IP 주소, 접속 시각</td><td>접속 허용 확인, 부정 이용 막기, 문제 확인</td></tr>
+<tr><td>게임을 하는 동안 (필수)</td><td>게임 머니, 물고기 도감, 장비, 칭호, 레벨, 집 위치, 서버 안 닉네임, 채팅 설정, 채팅 내용</td><td>게임 진행 저장, 순위와 칭호, 규칙 위반 확인</td></tr>
+<tr><td>음성 대화를 쓸 때 (선택)</td><td>목소리</td><td>근처 사람에게 실시간으로 전달만 하고 저장하지 않습니다</td></tr>
+<tr><td>치지직을 연동할 때 (선택)</td><td>치지직 채널 ID, 채널 이름, 접근 토큰, 갱신 토큰</td><td>본인 방송의 후원 알림 받기</td></tr>
+<tr><td>숲(SOOP)을 연동할 때 (선택)</td><td>접근 토큰, 갱신 토큰, 방송 화면 연결용 주소 키</td><td>본인 방송의 후원 알림 받기</td></tr>
+<tr><td>방송에 후원이 들어올 때</td><td>후원자 닉네임, 후원 금액</td><td>게임 속 후원 효과 내기, 게임 안 알림</td></tr>
+</tbody></table></div>
+<p>방송 연동으로 비밀번호를 받지 않습니다. 로그인은 치지직과 숲의 공식 로그인 화면에서 하고, 서버는 그 결과로 받은 토큰만 씁니다. 후원 메시지 내용, 시청자의 채팅은 저장하지 않습니다.</p>
+<p>숲 연결 중에는 연결 확인용 쿠키(fishing_ticket) 하나를 10분 동안만 씁니다. 광고나 추적용 쿠키는 쓰지 않습니다.</p>
+
+<h3>2. 보관 기간과 지우는 방법</h3>
+<ul>
+<li><b>게임 기록:</b> 서버 운영이 끝나거나 본인이 삭제를 요청할 때까지 보관합니다.</li>
+<li><b>방송 연동 토큰:</b> <code>/낚시 연동 해제 치지직</code> 또는 <code>/낚시 연동 해제 숲</code>을 입력하면 바로 지웁니다. 플랫폼에서 연결을 끊어도 다음 연결 시도 때 지웁니다.</li>
+<li><b>후원 대기 정보:</b> 게임 효과가 나면 바로 지웁니다.</li>
+<li><b>서버 기록(로그):</b> 접속 IP, 채팅, 후원 기록이 남을 수 있으며 문제 확인을 위해 90일 동안 보관한 뒤 지웁니다.</li>
+</ul>
+<p>보관 기간이 지나거나 목적을 이루면 파일을 다시 살릴 수 없게 지웁니다.</p>
+
+<h3>3. 다른 곳에 주는 경우</h3>
+<p>이용자의 개인정보를 다른 사람이나 회사에 주지 않습니다. 다만 법령에 따라 수사기관 등이 정당한 절차로 요청하면 예외로 합니다.</p>
+<p>서버를 빌린 호스팅 업체의 컴퓨터에 정보가 저장될 수 있습니다. 호스팅 업체가 정해지면 아래에 적습니다.</p>
+<div class="scroll"><table><thead><tr><th>맡기는 곳</th><th>맡기는 일</th></tr></thead><tbody><tr><td>(호스팅 업체가 정해지면 적습니다)</td><td>서버 컴퓨터 운영, 자료 보관</td></tr></tbody></table></div>
+
+<h3>4. 이용자의 권리</h3>
+<p>이용자는 언제든 본인 정보를 보여 달라고, 고쳐 달라고, 지워 달라고, 처리를 멈춰 달라고 요청할 수 있습니다. 아래 문의처로 알려 주시면 늦지 않게 처리합니다. 방송 연동은 게임 안 명령어나 치지직·숲의 연결된 앱 관리 화면에서 직접 끊을 수 있습니다.</p>
+<p>만 14세 미만 이용자는 보호자의 동의를 받은 뒤 이용해야 하며, 방송 연동은 보호자 동의 없이 쓸 수 없습니다.</p>
+
+<h3>5. 안전하게 지키는 방법</h3>
+<ul>
+<li>방송 연동 토큰은 서버 안 파일에만 두고, 화면이나 채팅에 보여 주지 않습니다.</li>
+<li>서버 파일과 관리자 명령은 운영자만 쓸 수 있습니다.</li>
+<li>허용된 사람만 접속할 수 있도록 접속 명단(화이트리스트)을 씁니다.</li>
+</ul>
+
+<h3>6. 개인정보 보호책임자와 문의처</h3>
+<div class="scroll"><table><tbody><tr><td>보호책임자</td><td>(운영자 이름)</td></tr><tr><td>문의처</td><td>(문의 받을 이메일 또는 연락 방법)</td></tr></tbody></table></div>
+<p>개인정보 침해로 도움이 필요하면 아래 기관에 문의할 수 있습니다.</p>
+<ul>
+<li>개인정보침해신고센터: 국번 없이 118, privacy.kisa.or.kr</li>
+<li>개인정보분쟁조정위원회: 1833-6972, kopico.go.kr</li>
+<li>대검찰청: 국번 없이 1301</li>
+<li>경찰청: 국번 없이 182</li>
+</ul>
+
+<h3>7. 방침이 바뀌면</h3>
+<p>내용이 바뀌면 시행 7일 전부터 이 안내서와 게임 안 공지로 알립니다.</p>
+</article>
+</section>
+<footer class="small"><p><a href="#terms">이용약관</a> · <a href="#privacy">개인정보처리방침</a></p><p>이 서버는 Mojang Studios나 Microsoft의 공식 서비스가 아니며 승인이나 제휴를 받지 않았습니다. 치지직, 숲과도 제휴 관계가 없습니다.</p><p>사진은 모두 서버 텍스처팩에 셰이더(Complementary Reimagined)를 켜고 찍은 실제 게임 화면이에요. 셰이더가 없으면 조금 다르게 보여요. 값과 확률은 2026년 12월 18일 기준이고 서버 주인이 바꿀 수 있습니다.</p></footer>
+
+<script>{
+const $=i=>document.getElementById(i),won=n=>n>=1e8?(n/1e8).toLocaleString()+'억 원':n>=1e4?(n/1e4).toLocaleString()+'만 원':n?n+'원':'무료';
+$('kinds').innerHTML=[['timing','바늘이 초록 칸에 올 때 스페이스바'],['mash','스페이스바를 빠르게 마구'],['beat','물방울이 고리에 닿을 때마다 스페이스바'],['wait','빨간불엔 참고 초록불에 스페이스바'],['arrows','화살표를 왼쪽부터 WASD로'],['memory','잠깐 보이는 화살표를 외워 WASD로'],['reflex','번쩍이는 방향을 바로 WASD로'],['hold','스페이스바를 꾹 눌렀다 초록 칸에서 떼기'],['dodge','A, D로 움직여 빨간 칸 피하기'],['balance','A, D로 바늘을 초록 칸에 붙잡기'],['swing','A와 D를 번갈아 누르기'],['cups','물고기가 숨은 소용돌이를 A, S, D로 고르기']].map(([k,t])=>`<figure><img src="img/k_${k}.jpg" alt=""><figcaption>${t}</figcaption></figure>`).join('');
+$('up').innerHTML=[[0,100,0],[5,75,0],[10,50,0],[15,40,3],[18,31,6],[20,25,8],[23,18,14],[25,14,18],[29,5,30]].map(([l,a,b])=>`<div class="bar"><span>+${l} → +${l+1}</span><i><u style="width:${a}%"></u><s style="width:${b}%"></s></i><span>${a}%${b?' / '+b+'%':''}</span></div>`).join('');
+$('lands').innerHTML=[['hangang','한강',0,'배 필요 없음','무지개 분수 다리와 궁궐 대문'],['inland','내륙 산간',2e5,'오리배','벚꽃 호수와 폭포'],['west','서해',13e5,'마호가니 보트','풍차 섬과 폭포 바위, 염전'],['south','남해',95e5,'통통배','기암괴석 사이의 거북선'],['east','동해',35e6,'벚꽃 돛단배','불 밝힌 고깃배와 청룡 바위'],['jeju','제주',85e6,'럭셔리 요트','한라산과 거대 돌하르방'],['deep','여서도 심해',15e7,'노란 잠수함','빛나는 수정 바위와 크라켄'],['egypt','이집트 나일강',23e7,'파라오의 태양배','사막과 피라미드, 스핑크스'],['amazon','브라질 아마존',15e8,'거북선','등불 걸린 어미 나무'],['norway','노르웨이 피오르',21e8,'해적선','빙산과 설산, 바이킹 배'],['hawaii','하와이',46e8,'하늘고래호','용암이 흐르는 화산']].map(([i,n,p,b,t])=>`<figure><img src="img/r_${i}.jpg" alt="${n} 풍경"><figcaption><b>${n}</b>${t}<br>허가증 ${won(p)}, ${b}</figcaption></figure>`).join('');
+$('ships').innerHTML=[['대나무 뗏목',0,10,0],['오리배',5e4,25,3],['마호가니 보트',3e5,45,6],['통통배',1e6,85,10],['벚꽃 돛단배',6e6,130,14],['럭셔리 요트',2e7,210,18],['노란 잠수함',3e7,300,22],['파라오의 태양배',6e7,330,24],['거북선',2e8,400,27],['해적선',4e8,480,30],['하늘고래호',8e8,600,34]].map(([n,p,d,b])=>`<tr><td><b>${n}</b></td><td>${won(p)}</td><td>${d}m</td><td>${b?b+'% 빠르게':'없음'}</td></tr>`).join('');
+$('don').innerHTML=[['1,000원','웅카스 1개','마시면 피로도 50이 바로 차요.'],['3,000원','세금 징수','게임머니 1,000~20,000원을 걷어 가요. 모자라면 가진 만큼만.'],['5,000원','고급 상자 3개','안에 든 상자 종류는 서버 주인이 바꿀 수 있어요.'],['10,000원','감옥 사우나','5~10분 동안 갇혀요. 놀이 한 번에 20초씩 줄어요.'],['30,000원','골드 상자','게임머니 10만~1,000만 원. 큰 금액일수록 드물어요.'],['100,000원','낚시대 강제 파괴','손에 든 낚시대, 기본 낚시대를 들었으면 가방에서 가장 좋은 것이 부서져요. 대의 조각만 남습니다.'],['300,000원','인벤토리 전체 초기화','가방을 비우고 만남의 항구에서 대나무 낚시대와 어망으로 다시 시작해요. 돈, 도감, 칭호, 배, 허가증은 그대로예요.']].map(([a,b,c])=>`<div class="don"><b>${a}</b><div><h3>${b}</h3>${c}</div></div>`).join('');
+const c=[['메뉴','낚시 수첩 열기'],['판매','물고기 팔기'],['상점','낚시 상점'],['도감','물고기 도감'],['이동','지도와 지역 이동'],['스폰','만남의 항구로'],['온천','온천섬으로'],['집','내 집으로'],['배','배 고르기'],['상자','낚시대 상자'],['조각','조각 교환소'],['스킬','루트 스킬 쓰기'],['칭호','칭호 고르기'],['닉네임','닉네임 바꾸기']],r=a=>a.map(([x,y])=>`<tr><td><code>/낚시 ${x}</code></td><td>${y}</td></tr>`).join('');
+$('c1').innerHTML=r(c.slice(0,7));$('c2').innerHTML=r(c.slice(7));
+// 줄다리기 연습: 게임과 같은 빠르기(0.05초마다 한 번)
+let t=35,d=22,g=1,run=false,ph=50,pull=0,jump=90,shake=0,slack=0,snap=0,on=false,over='',wait=0,begun=false,hint='',last=0;
+const reset=()=>{t=35;d=22;g=1;run=false;ph=50;pull=0;jump=90;shake=0;slack=0;snap=0;over='';begun=false};
+const end=s=>{over=s;wait=24};
+const draw=()=>{$('pin').style.left=t+'%';$('dist').style.width=Math.min(100,d/22*100)+'%';$('distn').textContent=Math.ceil(d)+'m';$('hook').style.width=g*100+'%';$('hookn').textContent=Math.ceil(g*100)+'%';
+ const bad=shake>0||t>=80,s=over||(!begun?(hint||'꾹 눌러 감아 보세요'):shake>0?'바늘털이! 손을 떼세요!':t>=80?'줄이 끊어지려 해요! 놓으세요':t<20?'줄이 느슨해요! 감으세요':t>=60?'조심! 잠깐 놓으세요':'좋아요! 이대로 유지');
+ if($('say').textContent!==s)$('say').textContent=s;$('say').className=over?'':begun&&bad?'bad':begun&&t<20?'low':''};
+setInterval(()=>{if(over){if(wait>0)wait--;return}if(!begun)return;
+ if(--ph<=0){run=!run;ph=run?30:50}
+ if(shake>0)shake--;else if(--jump<=0){shake=44;jump=120}
+ pull+=((run?.9:.22)-pull)*.25;
+ if(on){t+=.65+1.6*pull;d-=.15*(1-.75*Math.min(1,pull))}else{t+=Math.max(shake>0&&t<50?-.3:-9,-2.1+1.2*pull);if(run)d+=.1*pull}
+ t=Math.max(0,Math.min(100,t));g-=.0006+(on&&shake>0&&shake<=22?.03:0);
+ slack=t<=5?slack+1:0;snap=t>=100?snap+1:0;
+ if(d<=0){d=0;end('잡았다! 다시 누르면 한 번 더')}else if(snap>14)end('줄이 끊어졌어요. 다시 해 볼까요?');else if(g<=0){g=0;end('바늘이 빠졌어요. 뛰면 손을 떼세요')}else if(slack>45)end('줄이 느슨해서 놓쳤어요');
+ draw()},50);
+const press=v=>{if(v&&over){if(wait>0)return;reset()}if(v)begun=true;on=v;$('reel').classList.toggle('on',v);draw()};
+// 게임처럼 우클릭으로 감는다. 손가락이나 펜은 그냥 누르면 된다
+$('game').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==2){if(!begun&&e.target.closest('#reel')){hint='왼쪽 말고 오른쪽 버튼이에요';draw()}return}
+ if(e.pointerType!=='mouse'&&!e.target.closest('#reel'))return;e.preventDefault();$('reel').focus({preventScroll:true});press(true)});
+for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>{if(on){last=Date.now();press(false)}});
+addEventListener('contextmenu',e=>{if(on||Date.now()-last<400||e.target.closest('#game'))e.preventDefault()});
+$('reel').addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)press(true)}});
+$('reel').addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();press(false)}});
+draw();
+// 차례에서 지금 보는 곳 표시
+const links=[...document.querySelectorAll('nav a')],spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.classList.toggle('on',a.hash==='#'+e.target.id)},{rootMargin:'-40% 0px -55% 0px'});
+for(const a of links){const s=document.querySelector(a.hash);if(s)spy.observe(s)}}</script></body></html>
